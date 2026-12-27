@@ -1097,6 +1097,10 @@ const fixDay=row=>{const [a,b]=row.querySelectorAll('select');if(b.value>a.value
 document.addEventListener('click',e=>{const s=e.target.closest('.hsw');if(s){const row=s.closest('.hday'),on=row.classList.toggle('off')===false;s.textContent=on?'دوام':'عطلة';s.setAttribute('aria-checked',on);row.querySelectorAll('select').forEach(x=>x.disabled=!on);if(on)fixDay(row);return}
  const all=e.target.closest('.hall');if(all){const rows=[...all.form.querySelectorAll('.hday:not(.off)')];if(!rows.length)return;const v=[...rows[0].querySelectorAll('select')].map(x=>x.value);rows.forEach(r=>r.querySelectorAll('select').forEach((x,i)=>x.value=v[i]));showToast('طُبّق الوقت، اضغط حفظ.')}});
 document.addEventListener('change',e=>{const row=e.target.closest?.('.hday');if(row)fixDay(row)});
+// prescription button for the patient who is inside now
+const rxEntry=()=>{const b=list(S.clinic).find(b=>b.status==='inside');return b?menu('file','pen','ورقة العلاج: '+esc(b.name),b.id):''};
+const rxDoc=R.doctor;R.doctor=()=>rxDoc().replace('</h1>','</h1>'+rxEntry());
+const rxPat=R.patients;R.patients=()=>rxPat().replace('</h1>','</h1>'+rxEntry());
 boot();
 history.pushState(1,'');addEventListener('popstate',()=>{if(window.tamBack?.())history.pushState(1,'');else history.back()});
 })();
